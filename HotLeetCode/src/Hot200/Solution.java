@@ -959,4 +959,106 @@ public class Solution {
         }
         return b;
     }
+    public List<Integer> inorderTraversal(TreeNode root) {
+        List<Integer> list=new ArrayList<>();
+        TreeNode predecessor=null;
+        while (root!=null){
+            if(root.left==null){
+                list.add(root.val);
+                root=root.right;
+            }else {
+                predecessor=root.left;
+                while (predecessor.right!=null&&predecessor.right!=root){
+                    predecessor=predecessor.right;
+                }
+                if(predecessor.right==null){
+                    predecessor.right=root;
+                    root=root.left;
+                }else {
+                    list.add(root.val);
+                    predecessor.right=null;
+                    root=root.right;
+                }
+            }
+        }
+        return list;
+    }
+    public void inorder(TreeNode root, List<Integer> list){
+        if(root==null){
+            return;
+        }
+        inorder(root.left,list);
+        list.add(root.val);
+        inorder(root.right,list);
+    }
+    public int maxDepth(TreeNode root) {
+        if(root==null){
+            return 0;
+        }
+        Queue<TreeNode> queue=new LinkedList<>();
+        queue.offer(root);
+        int ans=0;
+        while (!queue.isEmpty()){
+            int size=queue.size();
+            while (size>0){
+                TreeNode node = queue.poll();
+                if(node.left!=null){
+                    queue.offer(node.left);
+                }
+                if(node.right!=null){
+                    queue.offer(node.right);
+                }
+                size--;
+            }
+            ans++;
+        }
+        return ans;
+    }
+
+    public TreeNode invertTree(TreeNode root) {
+        if(root==null){
+            return null;
+        }
+        TreeNode left=invertTree(root.left);
+        TreeNode right=invertTree(root.right);
+        root.left=right;
+        root.right=left;
+        return root;
+    }
+    public boolean isSymmetric(TreeNode root) {
+//        return check(root.right,root.left);
+        return check(root,root);
+    }
+    public boolean check(TreeNode p,TreeNode q){
+        Queue<TreeNode> queue=new LinkedList<>();
+        queue.offer(p);
+        queue.offer(q);
+        while (!queue.isEmpty()){
+            TreeNode u = queue.poll();
+            TreeNode v = queue.poll();
+            if(u==null&&v==null){
+                continue;
+            }
+            if(u==null||v==null||u.val!=v.val){
+                return false;
+            }
+            queue.offer(u.left);
+            queue.offer(v.right);
+            queue.offer(u.right);
+            queue.offer(v.left);
+        }
+        return true;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
 }
