@@ -1025,6 +1025,7 @@ public class Solution {
         root.right=left;
         return root;
     }
+    // 对称二叉树
     public boolean isSymmetric(TreeNode root) {
 //        return check(root.right,root.left);
         return check(root,root);

@@ -1,7 +1,9 @@
 package Hot200;
 
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Scanner;
 
 public class HotTest {
@@ -22,8 +24,56 @@ public class HotTest {
 //        longestConsecutiveTest();
 //        trapTest();
 //        longestCommonSubsequenceTest();
-        maxAreaTest();
+//        maxAreaTest();
+//        int[] arr = readFromConsole();
+//        System.out.println(Arrays.toString(arr));
+        inorderTraversalTest();
     }
+    public static int[] readFromConsole(){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        String[] str=new String[n];
+        for(int i=0;i<n;i++){
+            str[i]=sc.next();
+        }
+        return Arrays.stream(str).mapToInt(s -> s.equals("null") ? -1 : Integer.parseInt(s)).toArray();
+    }
+    public static int[] convertIntoArr(String[] str){
+        return Arrays.stream(str).mapToInt(s -> s.equals("null") ? -1 : Integer.parseInt(s)).toArray();
+    }
+    public static TreeNode constructBinaryTree(final int[] arr){
+        // 构建和原数组相同的树节点列表
+        List<TreeNode> treeNodeList = arr.length > 0 ? new ArrayList<>(arr.length) : null;
+        TreeNode root = null;
+        // 把输入数值数组，先转化为二叉树节点列表
+        for(int i  = 0; i < arr.length; i++){
+            TreeNode node = null;
+            if(arr[i] != -1){//用-1表示null
+                node = new TreeNode(arr[i]);
+            }
+            treeNodeList.add(node);
+            if(i == 0){
+                root = node;
+            }
+        }
+        //遍历一遍，根据规则左右孩子赋值就可以了
+        //注意这里 结束规则是 i * 2 + 1 < arr.length，避免空指针
+        //如果i * 2 + 2 < arr.length 是结束条件，那么i * 2 + 1这个符合条件的节点就被忽略掉了
+        //例如[2,7,9,-1,1,9,6,-1,-1,10] 这样的一个二叉树,最后的10就会被忽略掉
+        for(int i = 0; i * 2 + 1 < arr.length; i++){
+            TreeNode node = treeNodeList.get(i);
+            if(node != null){
+                //线性存储转连式存储关键逻辑
+                node.left = treeNodeList.get(2 * i + 1);
+                //再次判断下 不忽略任何一个节点
+                if(i * 2 + 2 < arr.length)
+                    node.right = treeNodeList.get(2 * i + 2);
+            }
+        }
+        return root;
+    }
+
+
     public static void testfindKthLargest(){
 //        Solution solution=new Solution();
         System.out.println(solution.findKthLargest(new int[]{-3, 2, -1, -5, -6, -4}, 2));
@@ -137,5 +187,11 @@ public class HotTest {
             height[i]=in.nextInt();
         }
         System.out.println(solution.maxArea(height));
+    }
+    public static void inorderTraversalTest (){
+        int[] arr = readFromConsole();
+        TreeNode treeNode = constructBinaryTree(arr);
+        List<Integer> integers = solution.inorderTraversal(treeNode);
+        integers.forEach(System.out::println);
     }
 }
