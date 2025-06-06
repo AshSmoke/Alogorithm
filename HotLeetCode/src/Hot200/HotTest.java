@@ -27,7 +27,8 @@ public class HotTest {
 //        maxAreaTest();
 //        int[] arr = readFromConsole();
 //        System.out.println(Arrays.toString(arr));
-        inorderTraversalTest();
+//        inorderTraversalTest();
+        topKFrequentTest();
     }
     public static int[] readFromConsole(){
         Scanner sc=new Scanner(System.in);
@@ -193,5 +194,17 @@ public class HotTest {
         TreeNode treeNode = constructBinaryTree(arr);
         List<Integer> integers = solution.inorderTraversal(treeNode);
         integers.forEach(System.out::println);
+    }
+    public static void topKFrequentTest(){
+        Scanner in=new Scanner(System.in);
+        int n=in.nextInt();
+        int[] arr=new int[n];
+        for(int i=0;i<n;i++){
+            arr[i]=in.nextInt();
+        }
+        int k=in.nextInt();
+        int[] ints = solution.topKFrequent(arr, k);
+//        Arrays.stream(ints).forEach(System.out::println);
+        System.out.println(Arrays.toString(ints));
     }
 }

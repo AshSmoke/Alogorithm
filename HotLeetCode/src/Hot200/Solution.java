@@ -59,6 +59,7 @@ public class Solution {
         HeapSort(nums);
         return nums[nums.length-k];
     }
+    // 父节点大于子节点 如发生交换向下维护三角
     private void BigHeapGen(int[] arr,int len,int father){
         int largest=father;
         int left=father*2+1;
@@ -79,9 +80,11 @@ public class Solution {
     }
     private void HeapSort(int[] arr){
         int len=arr.length;
+        // 以所有非叶子节点 为起点 维护大根 由下到上 避免重复交换 最后的arr[0] 就是最大值
         for(int i=len/2;i>=0;i--){
             BigHeapGen(arr,len,i);
         }
+        // 重复维护 最大根
         for(int i=len-1;i>=0;i--){
             int temp=arr[0];
             arr[0]=arr[i];
@@ -1051,9 +1054,26 @@ public class Solution {
         return true;
     }
 
-
-
-
+    /**
+     * 前K个高频元素
+     * 给你一个整数数组 nums 和一个整数 k ，请你返回其中出现频率前 k 高的元素。你可以按 任意顺序 返回答案。
+     * @param nums
+     * @param k
+     * @return
+     */
+    public int[] topKFrequent(int[] nums, int k) {
+        Queue<Map.Entry<Integer,Integer>> queue=new PriorityQueue<>((o1, o2) -> o2.getValue()-o1.getValue());
+        HashMap<Integer,Integer> map=new HashMap<>();
+        for(int i=0;i<nums.length;i++){
+            map.put(nums[i],map.getOrDefault(nums[i],0)+1);
+        }
+        queue.addAll(map.entrySet());
+        int[] array=new int[k];
+        for(int i=0;i<k;i++){
+            array[i]=queue.poll().getKey();
+        }
+        return array;
+    }
 
 
 

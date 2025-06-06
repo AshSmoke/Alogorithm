@@ -71,4 +71,65 @@ public class Optimize {
 //        }
 //        return maxLen;
     }
+
+    /**
+     * 反转链表
+     * @param head
+     * @return
+     */
+    public ListNode reverseList(ListNode head){
+        ListNode prev=null;
+        ListNode cur=head;
+        while(cur!=null){
+            ListNode next=cur.next;
+            cur.next=prev;
+            prev=cur;
+            cur=next;
+        }
+        return prev;
+    }
+
+    /**
+     * 数组中的第k大元素
+     * @param nums
+     * @param k
+     * @return
+     */
+    public int findKthLargest(int[] nums, int k){
+        heapSort(nums);
+        return nums[nums.length-k];
+    }
+    private void heapSort(int[] nums){
+        int len=nums.length;
+        for(int i=len/2;i>=0;i--){
+            bigHeapGen(nums,len,i);
+        }
+        for(int i=len-1;i>=0;i--){
+            int temp=nums[i];
+            nums[i]=nums[0];
+            nums[0]=temp;
+            bigHeapGen(nums,i,0);
+        }
+    }
+    private void bigHeapGen(int[] arr,int len,int father){
+        int largest=father;
+        int left=2*father+1;
+        int right=2*father+2;
+        if(left<len&&arr[left]>arr[largest]){
+            largest=left;
+        }
+        if(right<len&&arr[right]>arr[largest]){
+            largest=right;
+        }
+        if(largest!=father){
+            int temp=arr[largest];
+            arr[largest]=arr[father];
+            arr[father]=temp;
+            bigHeapGen(arr,len,largest);
+        }
+    }
+    /**
+     * 使用优先队列实现
+     */
+
 }
