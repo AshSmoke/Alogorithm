@@ -131,5 +131,35 @@ public class Optimize {
     /**
      * 使用优先队列实现
      */
+    public int maximalSquare(char[][] matrix) {
+        int[][] dp=new int[matrix.length][matrix[0].length];
 
+        return 0;
+    }
+    /*
+    k个一组翻转链表
+     */
+    public ListNode reverseKGroup(ListNode head, int k) {
+        int len=0;
+        for(ListNode cur=head;cur!=null;cur=cur.next){
+            len++;
+        }
+        ListNode dummy=new ListNode(0,head);
+        ListNode p=dummy;
+        ListNode prev=null;
+        ListNode cur=head;
+        for(;len>=k;len-=k){
+            for(int i=0;i<k;i++){
+                ListNode nextNode=cur.next;
+                cur.next=prev;
+                prev=cur;
+                cur=nextNode;
+            }
+            ListNode nextP=p.next;
+            p.next.next=cur;
+            p.next=prev;
+            p=nextP;
+        }
+        return dummy.next;
+    }
 }

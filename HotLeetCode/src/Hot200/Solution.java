@@ -1074,8 +1074,35 @@ public class Solution {
         }
         return array;
     }
-
-
+    public ListNode swapPairs(ListNode head) {
+        ListNode dummy=new ListNode(0,head);
+        ListNode temp=dummy;
+        while(temp.next!=null&&temp.next.next!=null){
+            ListNode temp1=temp.next;
+            ListNode temp2=temp.next.next;
+            temp.next=temp1.next;
+            temp1.next=temp2.next;
+            temp2.next=temp1;
+            temp=temp1;
+        }
+        return dummy.next;
+    }
+    /*
+    随机链表的复制
+     */
+    HashMap<Node,Node> nodeMap=new HashMap<>();
+    public Node copyRandomList(Node head) {
+        if(head==null){
+            return head;
+        }
+        if(!nodeMap.containsKey(head)){
+            Node node=new Node(head.val);
+            nodeMap.put(head,node);
+            node.next=copyRandomList(head.next);
+            node.random=copyRandomList(head.random);
+        }
+        return nodeMap.get(head);
+    }
 
 
 
