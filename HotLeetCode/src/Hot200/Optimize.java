@@ -162,4 +162,90 @@ public class Optimize {
         }
         return dummy.next;
     }
+    private String genarateStr(String s){
+        StringBuilder sb=new StringBuilder();
+        sb.append("#");
+        for (char c : s.toCharArray()) {
+            sb.append(c).append("#");
+        }
+        return sb.toString();
+    }
+    private String manacher(String s){
+        String str=genarateStr(s);
+        int ans=0;
+        int[] r=new int[str.length()];
+        int cur=0;
+        int maxIndex=0;
+        for(int i=1;i<str.length()-1;i++){
+            // 如果 满足 则i关于cur有一个对称点 i点的半径可以简化计算
+            if(cur+r[cur]>i){
+                // 以i为中心的回文串半径
+                // cur-(i-cur)
+                r[i]=Math.min(r[2*cur-i],cur+r[cur]-i);
+            }
+            // 暴力扩展
+            while (i-r[i]>=0&&i+r[i]<str.length()&&str.charAt(i-r[i])==str.charAt(i+r[i])){
+                r[i]++;
+            }
+            r[i]--;
+            // 超出区间边界更新区间中心
+            if(i+r[i]>cur+r[cur]){
+                cur=i;
+            }
+            // 维护最大区间 半径 中心
+            if(ans<r[i]){
+                ans=r[i];
+                maxIndex=i;
+            }
+        }
+        int begin=(maxIndex-ans)/2;
+        int end=begin+ans;
+        String ansStr=s.substring(begin,end);
+        return ansStr;
+    }
+    public String longestPalindrome(String s) {
+        return manacher(s);
+    }
+
+    /**
+     * 最长公共子序列
+     * 二维dp数组记录长度 三个方向来 如果当前位置相等则为左上角+1 不相等则为左边上边的最大值
+     * 如果需要输出最长子序列 则需要记录路径 二维path
+     * @param text1
+     * @param text2
+     * @return
+     */
+    public int longestCommonSubsequence(String text1, String text2) {
+        int m=text1.length(),n=text2.length();
+        int[][] dp=new int[m+1][n+1];
+        int[][] path=new int[m+1][n+1];
+        for(int i=1;i<=m;i++){
+            for(int j=1;j<=n;j++){
+                if(text1.charAt(i-1)==text2.charAt(j-1)){
+                    dp[i][j]=dp[i-1][j-1]+1;
+                    path[i][j]=1;
+                }else if(dp[i-1][j]>dp[i][j-1]){
+                    dp[i][j]=dp[i-1][j];
+                    path[i][j]=2;
+                }else {
+                    dp[i][j]=dp[i][j-1];
+                    path[i][j]=3;
+                }
+            }
+        }
+        StringBuilder sb=new StringBuilder();
+        int i=m,j=n;
+        while (i>0&&j>0){
+            if(path[i][j]==1){
+                sb.insert(0, text1.charAt(i));
+                i--;
+                j--;
+            }else if(path[i][j]==2){
+                i--;
+            }else {
+                j--;
+            }
+        }
+        return sb.length();
+    }
 }

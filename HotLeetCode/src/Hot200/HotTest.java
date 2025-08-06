@@ -28,8 +28,11 @@ public class HotTest {
 //        int[] arr = readFromConsole();
 //        System.out.println(Arrays.toString(arr));
 //        inorderTraversalTest();
-        topKFrequentTest();
+//        topKFrequentTest();
+//        solveNQueenTest();
+        uniquePathsTest();
     }
+
     public static int[] readFromConsole(){
         Scanner sc=new Scanner(System.in);
         int n=sc.nextInt();
@@ -206,5 +209,18 @@ public class HotTest {
         int[] ints = solution.topKFrequent(arr, k);
 //        Arrays.stream(ints).forEach(System.out::println);
         System.out.println(Arrays.toString(ints));
+    }
+    public static void solveNQueenTest(){
+        Scanner in=new Scanner(System.in);
+        int n=in.nextInt();
+        List<List<String>> lists = solution.solveNQueens(n);
+        lists.forEach(System.out::println);
+    }
+    public static void uniquePathsTest(){
+        Scanner in=new Scanner(System.in);
+        int m=in.nextInt();
+        int n=in.nextInt();
+        int paths = solution.uniquePaths(m, n);
+        System.out.println(paths);
     }
 }

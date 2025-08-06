@@ -1104,9 +1104,241 @@ public class Solution {
         return nodeMap.get(head);
     }
 
+    /**
+     * 前序中序构建二叉树
+     */
+    HashMap<Integer,Integer> indexMap=new HashMap<>();
+    public TreeNode mybuildTree(int[] preorder, int[] inorder,int preLeft,int preRight,int inLeft,int inRight){
+        if(preLeft>preRight){
+            return null;
+        }
+        int preRoot=preLeft;
+        int inRoot=indexMap.get(preorder[preRoot]);
+        int leftSize=inRoot-inLeft;
+        TreeNode root=new TreeNode(preorder[preRoot]);
+        root.left=mybuildTree(preorder,inorder,preLeft+1,preRoot+leftSize,inLeft,inRoot-1);
+        root.right=mybuildTree(preorder,inorder,preLeft+leftSize+1,preRight,inRoot+1,inRight);
+        return root;
+    }
+    public TreeNode buildTree(int[] preorder, int[] inorder) {
+        for(int i=0;i<inorder.length;i++){
+            indexMap.put(inorder[i],i);
+        }
+        return mybuildTree(preorder,inorder,0,inorder.length-1,0,inorder.length-1);
+    }
+    /*
+    二叉树路径和
+    父节点到子节点路径和为target
+     */
+    private int ans;
+    public int pathSum(TreeNode root, int targetSum) {
+        Map<Long,Integer> map=new HashMap<>();
+        map.put(0L,1);
+        dfs(root,targetSum,0,map);
+        return ans;
+    }
+    private void dfs(TreeNode root,int targetSum,long s,Map<Long,Integer> map){
+        if(root==null){
+            return;
+        }
+        s+=root.val;
+        ans+=map.getOrDefault(s-targetSum,0);
+        map.merge(s,1,Integer::sum);
+        dfs(root.left,targetSum,s,map);
+        dfs(root.right,targetSum,s,map);
+        map.merge(s,-1,Integer::sum);
+    }
+    /*
+    二叉树 的最近公共祖先
+    所有的node.val不同
+     */
+    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+        if(root==null||root==p||root==q){
+            return root;
+        }
+        TreeNode left=lowestCommonAncestor(root.left,p,q);
+        TreeNode right=lowestCommonAncestor(root.right,p,q);
+        if(left!=null&&right!=null){
+            return root;
+        }
+        if(left!=null){
+            return left;
+        }
+        if(right!=null){
+            return right;
+        }
+        return null;
+    }
+    // 二叉树的最大路径和
+    private int ansMax=Integer.MIN_VALUE;
+    public int maxPathSum(TreeNode root) {
+        dfs(root);
+        return ansMax;
+    }
+    private int dfs(TreeNode root){
+        if(root==null){
+            return 0;
+        }
+        int left=dfs(root.left);
+        int right=dfs(root.right);
+        int sum=root.val+left+right+root.val;
+        ansMax=Math.max(ansMax,sum);
+        return Math.max(Math.max(left,right)+root.val,0);
+    }
+    /*
+    划分字母区间
+     */
+    public List<Integer> partitionLabels(String s) {
+        int[] last=new int[26];
+        for(int i=0;i<s.length();i++){
+            last[s.charAt(i)-'a']=i;
+        }
+        List<Integer> ans=new ArrayList<>();
+        int start=0,end=0;
+        for(int i=0;i<s.length();i++){
+            end=Math.max(end,last[s.charAt(i)-'a']);
+            if(end==i){
+                ans.add(end-start+1);
+                start=end+1;
+            }
+        }
+        return ans;
+    }
 
+    /**
+     * N皇后问题
+     * 八个方向不能有皇后 求n×n棋盘上的放n个皇后的所有方案
+     * 每行都有一个皇后 考虑该列不能有
+     * @param n
+     * @return
+     */
+    public List<List<String>> solveNQueens(int n) {
+        int[] queens = new int[n];
+        Arrays.fill(queens,-1);
+        List<List<String>> ans=new ArrayList<>();
+        Set<Integer> columns=new HashSet<>();
+        Set<Integer> diagonals1=new HashSet<>();
+        Set<Integer> diagonals2=new HashSet<>();
+        backtrack(0,n,ans,queens,columns,diagonals1,diagonals2);
+        return ans;
+    }
+    private void backtrack(int row,int n,List<List<String>> ans,int[] queens,Set<Integer> columns,Set<Integer> diagonals1,Set<Integer> diagonals2){
+        if(row==n){
+            ans.add(generateQueens(queens,n));
+        }else {
+            for(int i=0;i<n;i++){
+                if(columns.contains(i)){
+                    continue;
+                }
+                int diagonal1=row-i;
+                if(diagonals1.contains(diagonal1)){
+                    continue;
+                }
+                int diagonal2=row+i;
+                if(diagonals2.contains(diagonal2)){
+                    continue;
+                }
+                queens[row]=i;
+                columns.add(i);
+                diagonals1.add(diagonal1);
+                diagonals2.add(diagonal2);
+                backtrack(row+1,n,ans,queens,columns,diagonals1,diagonals2);
+                queens[row]=-1;
+                columns.remove(i);
+                diagonals1.remove(diagonal1);
+                diagonals2.remove(diagonal2);
+            }
+        }
+    }
+    private List<String> generateQueens(int[] queens,int n) {
+        List<String> board=new ArrayList<>();
+        for(int i=0;i<n;i++){
+            char[] chars=new char[n];
+            Arrays.fill(chars,'.');
+            chars[queens[i]]='Q';
+            board.add(new String(chars));
+        }
+        return board;
+    }
 
+    /**
+     * 不同路径
+     * 从左上角到右下角 只能向下和向右 问有多少种路径
+     * dp[i][j]=dp[i-1][j]+dp[i][j-1]
+     * @param m
+     * @param n
+     * @return
+     */
+    public int uniquePaths(int m, int n) {
+        int[][] dp=new int[m][n];
+        dp[0][0]=0;
+        Arrays.fill(dp[0],1);
+        for(int i=1;i<m;i++){
+            dp[i][0]=1;
+        }
+        for(int i=1;i<m;i++){
+            for(int j=1;j<n;j++){
+                dp[i][j]=dp[i-1][j]+dp[i][j-1];
+            }
+        }
+        return dp[m-1][n-1];
+    }
 
-
+    /**
+     * 最小路径和
+     * min(dp[i-1][j],dp[i][j-1])+grid[i][j]
+     * @param grid
+     * @return
+     */
+    public int minPathSum(int[][] grid) {
+        int m=grid.length;
+        int n=grid[0].length;
+        int[][] dp=new int[m][n];
+        dp[0][0]=grid[0][0];
+        for(int i=1;i<m;i++){
+            dp[i][0]=dp[i-1][0]+grid[i][0];
+        }
+        for(int j=1;j<n;j++){
+            dp[0][j]=dp[0][j-1]+grid[0][j];
+        }
+        for(int i=1;i<m;i++){
+            for(int j=1;j<n;j++){
+//                int up=i-1>=0?dp[i-1][j]:Integer.MAX_VALUE;
+//                int left=j-1>=0?dp[i][j-1]:Integer.MAX_VALUE;
+                dp[i][j]=Math.min(dp[i-1][j],dp[i][j-1])+grid[i][j];
+            }
+        }
+        return dp[m-1][n-1];
+    }
+    // 编辑距离 word1 转换到word2的最小距离 操作为 增加删除 替换
+    // 问题可以简单化为 一、增加word1 二、增加word2 三、替换word1
+    // dp 状态为a到b的最短距离 三种操作的距离的最小值
+    // 三种不同的情况
+    public int minDistance(String word1, String word2) {
+        int m = word1.length();
+        int n = word2.length();
+        if(m==0 || n==0){
+            return m+n;
+        }
+        int[][] dp=new int[m+1][n+1];
+        for(int i=0;i<=m;i++){
+            dp[i][0]=i;
+        }
+        for(int j=0;j<=n;j++){
+            dp[0][j]=j;
+        }
+        for(int i=1;i<=m;i++){
+            for(int j=1;j<=n;j++){
+                int left=dp[i][j-1]+1;
+                int up=dp[i-1][j]+1;
+                int left_up=dp[i-1][j-1];
+                if(word1.charAt(i-1)!=word2.charAt(j-1)){
+                    left_up+=1;
+                }
+                dp[i][j] = Math.min(left, Math.min(up, left_up));
+            }
+        }
+        return dp[m][n];
+    }
 
 }
