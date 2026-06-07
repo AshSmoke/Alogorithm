@@ -1,12 +1,13 @@
 package Classic150;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Scanner;
 
 public class ClassicTest {
     public static Solution solution = new Solution();
     public static void main(String[] args) {
-        isSubsequenceTest();
+        minSubArrayLenTest();
     }
     public static void removeElementTest(){
         Scanner sc = new Scanner(System.in);
@@ -117,5 +118,29 @@ public class ClassicTest {
         String t = sc.nextLine();
         boolean subsequence = solution.isSubsequence(s, t);
         System.out.println(subsequence);
+    }
+    public static void threeSumTest(){
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] nums = new int[n];
+        System.out.println(n);
+        for (int i = 0; i < n; i++) {
+            nums[i] = sc.nextInt();
+        }
+        List<List<Integer>> lists = solution.threeSum(nums);
+        lists.forEach(list -> {
+            list.forEach(System.out::println);
+        });
+    }
+    public static void minSubArrayLenTest() {
+        Scanner sc = new Scanner(System.in);
+        int target = sc.nextInt();
+        int n = sc.nextInt();
+        int[] nums = new int[n];
+        for (int i = 0; i < n; i++) {
+            nums[i] = sc.nextInt();
+        }
+        int len = solution.minSubArrayLen(target, nums);
+        System.out.println(len);
     }
 }

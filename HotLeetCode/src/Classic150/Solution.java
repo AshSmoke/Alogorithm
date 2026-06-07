@@ -1,7 +1,9 @@
 package Classic150;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 
 public class Solution {
     /**
@@ -436,5 +438,74 @@ public class Solution {
         }
         return ans;
     }
-    
+    public List<List<Integer>> threeSum(int[] nums) {
+        List<List<Integer>> res=new ArrayList<>();
+        Arrays.sort(nums);
+        for(int i=0;i<nums.length-2;i++){
+            if(i==0||(i>0&&nums[i]!=nums[i-1])){
+                int left=i+1,right=nums.length-1;
+                int target=-nums[i];
+                while(left<right){
+                    if(nums[left]+nums[right]==target){
+                        res.add(Arrays.asList(nums[i],nums[left],nums[right]));
+                        while(left<right&&nums[left]==nums[left+1]){
+                            left++;
+                        }
+                        while(left<right&&nums[right]==nums[right-1]){
+                            right--;
+                        }
+                        left++;
+                        right--;
+                    }else if(left<right&&nums[left]+nums[right]<target){
+                        left++;
+                    }else {
+                        right--;
+                    }
+                }
+            }
+        }
+        return res;
+    }
+    // 长度最小的子数组
+    // 思路 前缀和+不定长滑动窗口 如果>= left++ else right++
+    //
+    public int minSubArrayLen(int target, int[] nums) {
+        int ans=Integer.MAX_VALUE;
+        int sum=0;
+        for(int i=0,j=0;j<nums.length;j++){
+            sum+=nums[j];
+            if (sum>=target){
+                while (sum-nums[i]>=target){
+                    sum-=nums[i];
+                    i++;
+                }
+                ans=Math.min(ans,j-i+1);
+            }
+        }
+        return ans==Integer.MAX_VALUE?0:ans;
+    }
+    // 无重复字符的最长子串
+    // 滑动窗口
+    public int lengthOfLongestSubstring(String s) {
+        int len=s.length();
+        if(len==0){
+            return 0;
+        }
+        boolean[] vis=new boolean[256];
+        int ans=0;
+        for(int i=0,j=0;j<len;j++){
+            char ch=s.charAt(j);
+            while(vis[ch]){
+                vis[s.charAt(i)]=false;
+                i++;
+            }
+            vis[ch]=true;
+            ans=Math.max(ans,j-i+1);
+        }
+        return ans;
+    }
+    // 串联所有单词的子串
+    public List<Integer> findSubstring(String s, String[] words) {
+        return null;
+    }
 }

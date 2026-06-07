@@ -1340,5 +1340,41 @@ public class Solution {
         }
         return dp[m][n];
     }
+    public int horseRace(int[] tj, int[] qw) {
+        Arrays.sort(tj);
+        Arrays.sort(qw);
 
+        int n = tj.length;
+        int tSlow = 0, tFast = n - 1;
+        int qSlow = 0, qFast = n - 1;
+        int win = 0;
+
+        while (tSlow <= tFast) {
+            if (tj[tFast] > qw[qFast]) {
+                win++;
+                tFast--;
+                qFast--;
+            } else if (tj[tFast] < qw[qFast]) {
+                if (tj[tSlow] < qw[qFast]) {
+                    win--;
+                }
+                tSlow++;
+                qFast--;
+            } else {
+                if (tj[tSlow] > qw[qSlow]) {
+                    win++;
+                    tSlow++;
+                    qSlow++;
+                } else {
+                    if (tj[tSlow] < qw[qFast]) {
+                        win--;
+                    }
+                    tSlow++;
+                    qFast--;
+                }
+            }
+        }
+
+        return win * 200;
+    }
 }
